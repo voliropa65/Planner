@@ -6,7 +6,7 @@
   "description": "Планер задач, целей и финансов с входом по логину и Telegram-ботом. Работает на Vercel или Neon Functions, данные в Neon Postgres.",
   "scripts": {
     "gen": "node gen-page.mjs",
-    "build:neon": "node gen-page.mjs && esbuild server.mjs --bundle --minify --legal-comments=none --platform=node --target=node24 --format=esm --external:pg-native --banner:js=\"import{createRequire as ___cr}from'module';import{fileURLToPath as ___f}from'url';import{dirname as ___d}from'path';const require=___cr(import.meta.url);const __filename=___f(import.meta.url);const __dirname=___d(__filename);\" --outfile=dist/index.mjs"
+    "build:neon": "node gen-page.mjs && esbuild neon.mjs --bundle --minify --legal-comments=none --platform=node --target=node24 --format=esm --external:pg-native --banner:js=\"import{createRequire as ___cr}from'module';import{fileURLToPath as ___f}from'url';import{dirname as ___d}from'path';const require=___cr(import.meta.url);const __filename=___f(import.meta.url);const __dirname=___d(__filename);\" --outfile=dist/index.mjs"
   },
   "dependencies": {
     "pg": "^8.13.1"

@@ -14,11 +14,11 @@
 | Файл | Что внутри |
 |---|---|
 | `page.html` | весь интерфейс (HTML, CSS, JavaScript) |
-| `page.gen.mjs` | та же страница в виде JS-модуля, создаётся командой `npm run gen` после каждого изменения `page.html` |
-| `app.mjs` | сервер: вход, сессии, сохранение данных в Postgres |
-| `tg.mjs` | Telegram-бот и окно «Бот» на сайте |
+| `lib/core.mjs` | сервер: вход, сессии, сохранение данных в Postgres |
+| `lib/tg.mjs` | Telegram-бот и окно «Бот» на сайте |
+| `lib/page.gen.mjs` | страница в виде JS-модуля; создаётся командой `npm run gen` после каждого изменения `page.html` |
 | `api/index.mjs` | запуск на **Vercel** (все адреса направляются сюда через `vercel.json`) |
-| `server.mjs` | запуск на **Neon Functions** |
+| `neon.mjs` | запуск на **Neon Functions** |
 
 - **База:** Neon Postgres. Таблицы создаются автоматически при первом запуске.
 - **Пароли:** хранятся как хэш scrypt.

@@ -1,7 +1,7 @@
 // Entry point for Vercel: every path is rewritten here (see vercel.json) and handled by the shared app.
 // Classic Node (req, res) handler: the most widely supported Vercel function shape.
 let handler, initError;
-const ready = Promise.all([import('../app.mjs'), import('../page.gen.mjs')])
+const ready = Promise.all([import('../lib/core.mjs'), import('../lib/page.gen.mjs')])
   .then(([app, page]) => { handler = app.makeHandler(page.default); })
   .catch(e => { initError = e; console.error('init failed', e); });
 
