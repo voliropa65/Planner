@@ -14,19 +14,26 @@
 | Файл | Что внутри |
 |---|---|
 | `page.html` | весь интерфейс (HTML, CSS, JavaScript) |
-| `server.mjs` | сервер: вход, сессии, сохранение данных в Postgres |
+| `app.mjs` | сервер: вход, сессии, сохранение данных в Postgres |
 | `tg.mjs` | Telegram-бот и окно «Бот» на сайте |
+| `api/index.mjs` | запуск на **Vercel** (все адреса направляются сюда через `vercel.json`) |
+| `server.mjs` | запуск на **Neon Functions** |
 
 - **База:** Neon Postgres. Таблицы создаются автоматически при первом запуске.
 - **Пароли:** хранятся как хэш scrypt.
-- **Сессия:** HttpOnly-cookie.
-- **Сервер:** Neon Function (Node.js 24). Адрес базы приходит в переменной `DATABASE_URL`.
+- **Сессия:** HttpOnly-cookie. У каждого пользователя свои данные.
 
-## Сборка
+## Запуск на Vercel
+
+1. Импортируйте репозиторий в Vercel (Add New → Project).
+2. В **Environment Variables** добавьте `DATABASE_URL`: строку подключения из Neon (кнопка Connect, пул соединений).
+3. Нажмите Deploy. Дальше каждый push в `main` выкладывается сам.
+
+## Запуск на Neon Functions
 
 ```bash
 npm install
-npm run build
+npm run build:neon
 ```
 
-Результат — `dist/index.mjs`, его загружают в Neon Functions.
+Результат — `dist/index.mjs`, его загружают в Neon Functions. `DATABASE_URL` Neon подставляет сам.
