@@ -6,7 +6,9 @@ import { tgWebhook, tgApi } from './tg.mjs';
 
 let PAGE = '';
 const scrypt = promisify(crypto.scrypt);
-const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 5 });
+// Accept the URL even if it was pasted as a whole snippet (e.g. psql 'postgresql://…').
+const DB_URL = ((process.env.DATABASE_URL || '').match(/postgres(?:ql)?:\/\/[^\s'"]+/) || [process.env.DATABASE_URL])[0];
+const pool = new pg.Pool({ connectionString: DB_URL, max: 5 });
 pool.on('error', () => {}); // idle disconnects (scale-to-zero) are expected; the pool reconnects on next query
 
 const SESSION_DAYS = 30;

@@ -1,5 +1,5 @@
-// Entry point for Neon Functions: page.html is bundled in as text by esbuild (npm run build:neon).
-import PAGE from './page.html';
+// Entry point for Neon Functions (npm run build:neon bundles this into dist/index.mjs).
+import PAGE from './page.gen.mjs';
 import { makeHandler } from './app.mjs';
 
 export default makeHandler(PAGE);

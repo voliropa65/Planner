@@ -1,10 +1,12 @@
 // Entry point for Vercel: every path is rewritten here (see vercel.json) and handled by the shared app.
-import { readFileSync } from 'node:fs';
-import { makeHandler } from '../app.mjs';
-
-const handler = makeHandler(readFileSync(new URL('../page.html', import.meta.url), 'utf8'));
+let handler, initError;
+const ready = Promise.all([import('../app.mjs'), import('../page.gen.mjs')])
+  .then(([app, page]) => { handler = app.makeHandler(page.default); })
+  .catch(e => { initError = e; console.error('init failed', e); });
 
 async function route(req) {
+  await ready;
+  if (!handler) return new Response('Сервер не запустился: ' + (initError?.message || 'unknown'), { status: 500, headers: { 'content-type': 'text/plain; charset=utf-8' } });
   const u = new URL(req.url);
   // vercel.json passes the original path as ?__p=…; restore it and the public host before routing.
   const p = u.searchParams.get('__p');
